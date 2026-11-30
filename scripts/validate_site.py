@@ -471,7 +471,7 @@ def main() -> None:
     scripts = re.findall(r"<script>(.*?)</script>", source, flags=re.DOTALL | re.IGNORECASE)
     if not scripts:
         fail("Inline JavaScript ontbreekt")
-    if not any("loadNationaalArchiefIndex();" in block for block in scripts):
+    if not any("loadIndexWhenApproached('naResults',loadNationaalArchiefIndex)" in block for block in scripts):
         fail("Nationaal Archief-index wordt niet geïnitialiseerd")
 
     required_search_terms = ("viewTerms", "Nederlandsche Oost-Indiën", "gouvernement", "interneringskamp", "krijgsgevangenkamp", "Kempeitai", "Tjimahi", "Soekaboemi", "Tasikmalaja", "Tjilatjap", "Tjihapit", "Technische Hoogeschool", "Soekamiskin", "Depot Mobiele Artillerie", "romusha", "waroeng", "Vreemde Oosterlingen", "rubberplantage", "Atjeh", "Koetaradja", "VOC", "gouverneur-generaal", "Kempeitai", "ML-KNIL", "marechaussee", "klewang", "pemoeda", "BKR", "RAPWI")
