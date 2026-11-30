@@ -288,6 +288,13 @@ def main() -> None:
     if "assets/family/IMG_5108.jpeg" not in source or "assets/family/IMG_5107.jpeg" not in source:
         fail("Familiepagina verwijst niet naar de originele foto's")
     # Family-research editorial and evidence consistency checks.
+    if "function loadIndexWhenApproached" not in source:
+        fail("Auxiliary archive indexes must be deferred until their sections approach the viewport")
+    if "loadIndexWhenApproached('naResults',loadNationaalArchiefIndex)" not in source or "loadIndexWhenApproached('knilWeapons',loadKnilWeaponsIndex)" not in source or "loadIndexWhenApproached('rmArchive'" not in source:
+        fail("Nationaal Archief, KNIL and Rijksmuseum index loaders are not all guarded by the viewport observer")
+    if "loadRijksmuseumIndex().then(()=>load(true))" in source or "loadNationaalArchiefIndex();loadKnilWeaponsIndex();" in source:
+        fail("Auxiliary indexes are still fetched eagerly at startup")
+
     try:
         genealogy = GENEALOGY_PAGE.read_text(encoding="utf-8")
         children_page = (ROOT / "research" / "kinderen-ernanie-caroline-birsak.html").read_text(encoding="utf-8")
