@@ -265,7 +265,7 @@ async function main() {
         sourceAfterStory: sources > story,
         administrationLast: administration > sources,
         hasVersionBanner: /Versie 18 november 2026/.test(document.body.innerText),
-        hasPrimaryFamilyLine: /Johan|Johannes Birsak/.test(document.querySelector('#verhaal')?.innerText || '')
+        hasPrimaryFamilyLine: /Johan|Johannes Birsak/.test(document.querySelector('section[aria-labelledby="verhaal"]')?.innerText || '')
       };
     });
     if (familyStoryChecks.title !== 'Familie Birsak' || !familyStoryChecks.storyFirst ||
