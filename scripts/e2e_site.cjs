@@ -296,7 +296,7 @@ async function main() {
     }
 
     await page.goto(BASE + 'research/15e-bataljon-tjikoedapateuh.html', { waitUntil: 'domcontentloaded' });
-    const militaryHeadings = await page.locator('main h2').allInnerTexts();
+    const militaryHeadings = await page.locator('h2').allInnerTexts();
     if (!await page.locator('h1').innerText().then(t => t.includes('Hubert Manuel Birsak')) ||
         !militaryHeadings[0]?.includes('De oorlogsjaren')) {
       failures.push('Military dossier must lead with Hubert’s wartime story before document galleries.');
