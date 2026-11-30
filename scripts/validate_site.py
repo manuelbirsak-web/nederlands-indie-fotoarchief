@@ -287,6 +287,53 @@ def main() -> None:
 
     if "assets/family/IMG_5108.jpeg" not in source or "assets/family/IMG_5107.jpeg" not in source:
         fail("Familiepagina verwijst niet naar de originele foto's")
+    # Family-research editorial and evidence consistency checks.
+    try:
+        genealogy = GENEALOGY_PAGE.read_text(encoding="utf-8")
+        children_page = (ROOT / "research" / "kinderen-ernanie-caroline-birsak.html").read_text(encoding="utf-8")
+        descendants_page = (ROOT / "research" / "kleinkinderen-ernanie-caroline-birsak.html").read_text(encoding="utf-8")
+        ifa_page = (ROOT / "research" / "ifa-birsak-dossier.html").read_text(encoding="utf-8")
+        military_page = BATTALION_PAGE.read_text(encoding="utf-8")
+        passport_page = PASSPORT_PAGE.read_text(encoding="utf-8")
+    except Exception as exc:
+        fail(f"Familieonderzoeksdossier kan niet worden gelezen: {exc}")
+
+    story_pos = genealogy.find('<section aria-labelledby="verhaal">')
+    sources_pos = genealogy.find('<section aria-labelledby="verdieping">')
+    status_pos = genealogy.find('<section aria-labelledby="archiefstand">')
+    if min(story_pos, sources_pos, status_pos) < 0 or not (story_pos < sources_pos < status_pos):
+        fail("Het familieverhaal moet vóór bronnen en onderzoeksadministratie staan")
+    if "Versie 18 november 2026" in genealogy or "Nieuwe primaire zoekingangen" in genealogy:
+        fail("De genealogiepagina bevat nog een verouderde versie-/bronnenintroductie")
+    if "Hubert als zoon van Ernanie is door de gebruiker als familierelatie bevestigd" in genealogy:
+        fail("Huberts primaire oudervermelding B13333 is nog niet verwerkt in de genealogie")
+
+    family_lead = source.find('<div class="family-story-lead">')
+    family_photos = source.find('<h3>Familiefoto’s en familieherinneringen</h3>')
+    if family_lead < 0 or family_photos < 0 or family_lead > family_photos:
+        fail("De familieverhaalinleiding moet vóór de familiefoto's staan")
+
+    for required in ("Margaretha Frederika Birsak", "Lucie Theresia Birsak",
+                     "Arnold Wilhelm Birsak", "Hubert Manuel", "Alfride Hendrik Birsak",
+                     "Franciscus Alexander Birsak", "Travilla Caroline Ernanie Birsak",
+                     "Ernest Carl Jacobus Birsak"):
+        if required not in children_page:
+            fail(f"Actueel gezinsdossier mist persoon of bewijsstatus: {required}")
+    if "ten minste zes kinderen geïdentificeerd" in children_page.lower():
+        fail("Gezinsdossier bevat nog de verouderde minimumtelling van zes kinderen")
+    if any(name not in descendants_page for name in ("Helène Birsak", "Harrie Birsak", "Ronnie Birsak")):
+        fail("De drie door de familie genoemde kinderen van Hubert ontbreken in het nakomelingendossier")
+    if "Peter Birsak" not in descendants_page or "Peter Alexander Birsak" not in descendants_page:
+        fail("De twee afzonderlijke Peter Birsak-identiteiten zijn niet onderscheiden")
+    if "<h2>Bronbestand en leeswijzer</h2>" not in ifa_page or ifa_page.find("<h2>1. Belangrijkste bevinding") > ifa_page.find("<h2>Bronbestand en leeswijzer</h2>"):
+        fail("De IFA-analyse moet met familiebevindingen beginnen en bronmethodiek afsluiten")
+    if "<h1>Hubert Manuel Birsak" not in military_page or military_page.find("<h2>De oorlogsjaren en de terugkeer</h2>") > military_page.find("<h2>Originele documenten"):
+        fail("Het militaire dossier moet met Huberts verhaal beginnen vóór de scans")
+    if "ten minste zes kinderen geïdentificeerd" in passport_page.lower():
+        fail("Paspoortregister bevat nog verouderde zes-kindertelling")
+    if "<h3>Hendrik Birsak</h3>" in passport_page and "Alfride Hendrik Birsak" not in passport_page:
+        fail("Alfride Hendrik is verward met de afzonderlijke militaire Hendrik Birsak")
+
     if "assets/family/birsak-woning.jpg" in source or "assets/family/birsak-familieportret.jpg" in source:
         fail("Verouderde verkleinde familiefoto's worden nog gebruikt")
 
