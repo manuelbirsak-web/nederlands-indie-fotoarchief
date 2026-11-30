@@ -254,6 +254,54 @@ async function main() {
     );
     const genealogyImageCount = await page.locator('img').count();
     if (genealogyImageCount !== 3) failures.push('Genealogy dossier must show the original civil-service and civil-register scans; found ' + genealogyImageCount);
+    const familyStoryChecks = await page.evaluate(() => {
+      const headings = [...document.querySelectorAll('main h2')].map(node => node.innerText.trim());
+      const story = headings.indexOf('Het verhaal van de familie');
+      const sources = headings.indexOf('Bronnen en verdieping');
+      const administration = headings.indexOf('Bronstatus en onderzoeksadministratie');
+      return {
+        title: document.querySelector('h1')?.innerText?.trim(),
+        storyFirst: story === 0,
+        sourceAfterStory: sources > story,
+        administrationLast: administration > sources,
+        hasVersionBanner: /Versie 18 november 2026/.test(document.body.innerText),
+        hasPrimaryFamilyLine: /Johan|Johannes Birsak/.test(document.querySelector('#verhaal')?.innerText || '')
+      };
+    });
+    if (familyStoryChecks.title !== 'Familie Birsak' || !familyStoryChecks.storyFirst ||
+        !familyStoryChecks.sourceAfterStory || !familyStoryChecks.administrationLast ||
+        familyStoryChecks.hasVersionBanner || !familyStoryChecks.hasPrimaryFamilyLine) {
+      failures.push('Genealogy page must lead with the family narrative and place source/administrative details afterwards: ' + JSON.stringify(familyStoryChecks));
+    }
+
+    await page.goto(BASE + 'research/kinderen-ernanie-caroline-birsak.html', { waitUntil: 'domcontentloaded' });
+    const childrenText = await page.locator('body').innerText();
+    if (!childrenText.includes('De zeven onderbouwde kinderen') ||
+        !childrenText.includes('Ernest Carl Jacobus Birsak') ||
+        !childrenText.includes('Alfride Hendrik Birsak')) {
+      failures.push('The first-generation family page is missing its current seven-child evidence state.');
+    }
+
+    await page.goto(BASE + 'research/kleinkinderen-ernanie-caroline-birsak.html', { waitUntil: 'domcontentloaded' });
+    const descendantsText = await page.locator('body').innerText();
+    if (!['Helène Birsak','Harrie Birsak','Ronnie Birsak','Peter Birsak','Peter Alexander Birsak'].every(name => descendantsText.includes(name))) {
+      failures.push('The descendants page is missing family-supplied children or distinct documented Peter identities.');
+    }
+
+    await page.goto(BASE + 'research/ifa-birsak-dossier.html', { waitUntil: 'domcontentloaded' });
+    const ifaHeadings = await page.locator('main h2').allInnerTexts();
+    if (!ifaHeadings[0]?.includes('Belangrijkste bevinding') ||
+        ifaHeadings.findIndex(h => h.includes('Bronbestand en leeswijzer')) <= 0) {
+      failures.push('IFA page must lead with family findings and move source methodology to the end.');
+    }
+
+    await page.goto(BASE + 'research/15e-bataljon-tjikoedapateuh.html', { waitUntil: 'domcontentloaded' });
+    const militaryHeadings = await page.locator('main h2').allInnerTexts();
+    if (!await page.locator('h1').innerText().then(t => t.includes('Hubert Manuel Birsak')) ||
+        !militaryHeadings[0]?.includes('De oorlogsjaren')) {
+      failures.push('Military dossier must lead with Hubert’s wartime story before document galleries.');
+    }
+
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(
       () => document.querySelector('#results')?.getAttribute('aria-busy') === 'false',
