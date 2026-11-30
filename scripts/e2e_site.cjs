@@ -9,6 +9,12 @@ async function main() {
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const failures = [];
+  const auxiliaryIndexRequests = [];
+  page.on('request', request => {
+    if (/\/assets\/(nationaal-archief|knil-bewapening|rijksmuseum)\.json(?:\?|$)/.test(request.url())) {
+      auxiliaryIndexRequests.push(request.url());
+    }
+  });
 
   try {
     let commonsRequests = 0;
@@ -69,6 +75,9 @@ async function main() {
     if (landingChecks.familyImage !== 'assets/family/IMG_5108.jpeg' || landingChecks.familyImageLink !== '#familyBirsak') failures.push('Family card must use the original Maudy-Ellen photo and link to family research: ' + JSON.stringify(landingChecks));
     if (!/Maudy-Ellen/i.test(landingChecks.familyImageAlt || '')) failures.push('Family image alt text must identify Huis Maudy-Ellen');
     await page.waitForFunction(() => { const image = document.querySelector('#homeLanding .home-card-family img'); return image && image.complete && image.naturalWidth > 0; }, null, { timeout: 15000 });
+    if (auxiliaryIndexRequests.length) {
+      failures.push('Large auxiliary archive indexes loaded before their sections were approached: ' + JSON.stringify(auxiliaryIndexRequests));
+    }
     const familyImageLinkMatches = await page.locator('#homeLanding .home-card-family a').evaluate(link => link.getAttribute('href') === '#familyBirsak');
     if (!familyImageLinkMatches) failures.push('Family image must link to the dedicated Birsak family view');
     try {
@@ -168,6 +177,7 @@ async function main() {
     await page.locator('#reset').click();
     await waitForLoadedGallery();
 
+    await page.locator('#knilWeapons').scrollIntoViewIfNeeded();
     await page.waitForFunction(() => /136 bronrecords/.test(document.querySelector('#knilWeaponsCount')?.textContent || ''), null, { timeout: 20000 });
     const knilInitial = await page.evaluate(() => ({
       cards: document.querySelectorAll('#knilWeaponsResults .record-card').length,
@@ -181,6 +191,10 @@ async function main() {
     await page.locator('#knilWeaponsMore').click();
     const knilPaged = await page.locator('#knilWeaponsResults .record-card').count();
     if (knilPaged !== 24) failures.push('KNIL source index pagination expected 24 records, found ' + knilPaged);
+    await page.locator('#rmArchive').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => /objecten/.test(document.querySelector('#rmCount')?.textContent || ''), null, { timeout: 20000 });
+    const rmCards = await page.locator('#rmResults .rm-record').count();
+    if (rmCards < 1) failures.push('Rijksmuseum metadata index did not load when its section was approached.');
 
     for (const width of [320, 360, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
@@ -254,6 +268,54 @@ async function main() {
     );
     const genealogyImageCount = await page.locator('img').count();
     if (genealogyImageCount !== 3) failures.push('Genealogy dossier must show the original civil-service and civil-register scans; found ' + genealogyImageCount);
+    const familyStoryChecks = await page.evaluate(() => {
+      const headings = [...document.querySelectorAll('main h2')].map(node => node.innerText.trim());
+      const story = headings.indexOf('Het verhaal van de familie');
+      const sources = headings.indexOf('Bronnen en verdieping');
+      const administration = headings.indexOf('Bronstatus en onderzoeksadministratie');
+      return {
+        title: document.querySelector('h1')?.innerText?.trim(),
+        storyFirst: story === 0,
+        sourceAfterStory: sources > story,
+        administrationLast: administration > sources,
+        hasVersionBanner: /Versie 18 november 2026/.test(document.body.innerText),
+        hasPrimaryFamilyLine: /Johan|Johannes Birsak/.test(document.querySelector('section[aria-labelledby="verhaal"]')?.innerText || '')
+      };
+    });
+    if (familyStoryChecks.title !== 'Familie Birsak' || !familyStoryChecks.storyFirst ||
+        !familyStoryChecks.sourceAfterStory || !familyStoryChecks.administrationLast ||
+        familyStoryChecks.hasVersionBanner || !familyStoryChecks.hasPrimaryFamilyLine) {
+      failures.push('Genealogy page must lead with the family narrative and place source/administrative details afterwards: ' + JSON.stringify(familyStoryChecks));
+    }
+
+    await page.goto(BASE + 'research/kinderen-ernanie-caroline-birsak.html', { waitUntil: 'domcontentloaded' });
+    const childrenText = await page.locator('body').innerText();
+    if (!childrenText.includes('De zeven onderbouwde kinderen') ||
+        !childrenText.includes('Ernest Carl Jacobus Birsak') ||
+        !childrenText.includes('Alfride Hendrik Birsak')) {
+      failures.push('The first-generation family page is missing its current seven-child evidence state.');
+    }
+
+    await page.goto(BASE + 'research/kleinkinderen-ernanie-caroline-birsak.html', { waitUntil: 'domcontentloaded' });
+    const descendantsText = await page.locator('body').innerText();
+    if (!['Helène Birsak','Harrie Birsak','Ronnie Birsak','Peter Birsak','Peter Alexander Birsak'].every(name => descendantsText.includes(name))) {
+      failures.push('The descendants page is missing family-supplied children or distinct documented Peter identities.');
+    }
+
+    await page.goto(BASE + 'research/ifa-birsak-dossier.html', { waitUntil: 'domcontentloaded' });
+    const ifaHeadings = await page.locator('main h2').allInnerTexts();
+    if (!ifaHeadings[0]?.includes('Belangrijkste bevinding') ||
+        ifaHeadings.findIndex(h => h.includes('Bronbestand en leeswijzer')) <= 0) {
+      failures.push('IFA page must lead with family findings and move source methodology to the end.');
+    }
+
+    await page.goto(BASE + 'research/15e-bataljon-tjikoedapateuh.html', { waitUntil: 'domcontentloaded' });
+    const militaryHeadings = await page.locator('h2').allInnerTexts();
+    if (!await page.locator('h1').innerText().then(t => t.includes('Hubert Manuel Birsak')) ||
+        !militaryHeadings[0]?.includes('De oorlogsjaren')) {
+      failures.push('Military dossier must lead with Hubert’s wartime story before document galleries.');
+    }
+
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(
       () => document.querySelector('#results')?.getAttribute('aria-busy') === 'false',

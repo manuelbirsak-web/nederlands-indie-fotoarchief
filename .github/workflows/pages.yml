@@ -85,7 +85,10 @@ jobs:
           assert "assets/family/birsak-familieportret.jpg" not in html
 
           assert 'id="knilWeapons"' in html
-          assert "loadKnilWeaponsIndex();" in html
+          assert "loadIndexWhenApproached('naResults',loadNationaalArchiefIndex)" in html
+          assert "loadIndexWhenApproached('knilWeapons',loadKnilWeaponsIndex)" in html
+          assert "loadIndexWhenApproached('rmArchive'" in html
+          assert "loadNationaalArchiefIndex();loadKnilWeaponsIndex();" not in html
           with urllib.request.urlopen(base + "/assets/knil-bewapening.json", timeout=30) as response:
               weapons = __import__("json").load(response)
               assert response.status == 200

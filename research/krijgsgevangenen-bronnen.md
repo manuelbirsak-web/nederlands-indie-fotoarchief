@@ -1,5 +1,11 @@
 # Nederlandsche krijgsgevangenen — transcriptie Birsak-treffers
 
+## Betekenis voor het familieonderzoek
+
+De historische namenopgave bevat vijf Birsak-vermeldingen. Eén daarvan is **H.M. Birsak — stamboeknummer 123508**. Dat nummer sluit aan op Huberts Japanse interneringskaart en de Siam–Batavia-transportlijst van 20 maart 1946. De eigen CBG-kaart **B13333** bevestigt onafhankelijk dat Hubert Manuel Birsak op 9 mei 1908 te Buitenzorg is geboren, zoon is van Ernani Ernest Birsak en Caroline Adèle Schrijn, en gehuwd was met Atjih. De namenopgave ondersteunt dus zijn militaire identificatie; zij is geen bewijs voor zijn ouders.
+
+De overige Birsak-vermeldingen worden niet automatisch als broers of andere familieleden aangemerkt. Het conflict tussen 57511 en 57512 blijft als twee afzonderlijke bronlezingen bewaard.
+
 ## Bronidentificatie
 
 - Aangeleverd bestand: `pdfcoffee.com_nederlandsche-krijgsgevangenen-pdf-pdf-free.pdf`
@@ -46,7 +52,7 @@ De huidige bronnen lossen niet op of 57511 en 57512 een druk-/overschrijffout, t
 De vermelding **H.M. Birsak — 123508** sluit aan bij:
 1. de Japanse interneringskaart die in het familiearchief is opgenomen;
 2. de Siam–Batavia-transportlijst in Nationaal Archief, toegang 2.13.108, inv.nr. 13;
-3. de familie-identificatie van Hubert Manuel “Bert” Birsak.
+3. de originele CBG-paspoortkaart B13333, waarop Hubert Manuel, geboren 9 mei 1908, met ouders Ernani Ernest Birsak en Caroline Adèle Schrijn en echtgenote Atjih wordt vermeld.
 
 De namenlijst ondersteunt de koppeling van initialen en stamboeknummer, maar vervangt de individuele staat van dienst niet. De notitie “Inf. XV Bandoeng” op de interneringskaart blijft een sterke, nog niet definitief bewezen aanwijzing voor het 15e Bataljon Infanterie.
 
@@ -56,11 +62,16 @@ De namenlijst ondersteunt de koppeling van initialen en stamboeknummer, maar ver
 2. Nummers 57511 en 57512 afzonderlijk in de stamboeken opzoeken; niet samenvoegen.
 3. Personen met nummers 24812, 97757 en 96687 identificeren via volledige militaire stamboeken.
 4. De herkomst, publicatiedatum en volledige context van de *Nederlandsche krijgsgevangenen*-lijst vaststellen.
-5. De originele PDF en de twee relevante paginascans in het repository-archief opnemen zodra binaire upload vanuit de aangeleverde bestanden mogelijk is.
+5. De originele PDF en de twee relevante paginascans in het repository-archief opnemen zodra de binaire uploadroute vanuit de aangeleverde bestanden beschikbaar is.
 
 ## Bewijsstatus
 
-- H.M. Birsak / 123508: sterke overeenkomst met Hubert Manuel; ondersteund door meerdere onafhankelijke bronsoorten.
+- Hubert Manuel Birsak (09-05-1908): identiteit, ouders en echtgenote rechtstreeks vermeld op CBG B13333.
+
+- H.M. Birsak / 123508: militaire persoonskoppeling sterk ondersteund door de Japanse interneringskaart, de Siam–Batavia-transportlijst en de historische namenopgave. Hubert Manuel en zijn ouderpaar zijn daarnaast rechtstreeks bevestigd op CBG-kaart B13333.
 - Jacobus Marinus / 57511: naam en nummer leesbaar op historische lijst; familierelatie niet vastgesteld.
 - J.M. / 57512: initialen en nummer leesbaar; koppeling met Jacobus Marinus onzeker.
 - F.A. / 24812, L.F.W. / 97757 en W.I. / 96687: kandidaten; geen persoonsidentificatie.
+
+
+<a href="familie-birsak-genealogie.html">Terug naar het volledige familieverhaal</a> · <a href="15e-bataljon-tjikoedapateuh.html">Huberts militaire levensloop</a> · <a href="../assets/paspoortaanvragen/originelen/NL-HaCBG_1796_B13333.jpg">CBG-kaart B13333</a>
