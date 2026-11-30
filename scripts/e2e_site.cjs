@@ -9,6 +9,12 @@ async function main() {
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const failures = [];
+  const auxiliaryIndexRequests = [];
+  page.on('request', request => {
+    if (/\/assets\/(nationaal-archief|knil-bewapening|rijksmuseum)\.json(?:\?|$)/.test(request.url())) {
+      auxiliaryIndexRequests.push(request.url());
+    }
+  });
 
   try {
     let commonsRequests = 0;
@@ -69,6 +75,9 @@ async function main() {
     if (landingChecks.familyImage !== 'assets/family/IMG_5108.jpeg' || landingChecks.familyImageLink !== '#familyBirsak') failures.push('Family card must use the original Maudy-Ellen photo and link to family research: ' + JSON.stringify(landingChecks));
     if (!/Maudy-Ellen/i.test(landingChecks.familyImageAlt || '')) failures.push('Family image alt text must identify Huis Maudy-Ellen');
     await page.waitForFunction(() => { const image = document.querySelector('#homeLanding .home-card-family img'); return image && image.complete && image.naturalWidth > 0; }, null, { timeout: 15000 });
+    if (auxiliaryIndexRequests.length) {
+      failures.push('Large auxiliary archive indexes loaded before their sections were approached: ' + JSON.stringify(auxiliaryIndexRequests));
+    }
     const familyImageLinkMatches = await page.locator('#homeLanding .home-card-family a').evaluate(link => link.getAttribute('href') === '#familyBirsak');
     if (!familyImageLinkMatches) failures.push('Family image must link to the dedicated Birsak family view');
     try {
@@ -182,6 +191,10 @@ async function main() {
     await page.locator('#knilWeaponsMore').click();
     const knilPaged = await page.locator('#knilWeaponsResults .record-card').count();
     if (knilPaged !== 24) failures.push('KNIL source index pagination expected 24 records, found ' + knilPaged);
+    await page.locator('#rmArchive').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => /objecten/.test(document.querySelector('#rmCount')?.textContent || ''), null, { timeout: 20000 });
+    const rmCards = await page.locator('#rmResults .rm-record').count();
+    if (rmCards < 1) failures.push('Rijksmuseum metadata index did not load when its section was approached.');
 
     for (const width of [320, 360, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
