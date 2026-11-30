@@ -168,6 +168,7 @@ async function main() {
     await page.locator('#reset').click();
     await waitForLoadedGallery();
 
+    await page.locator('#knilWeapons').scrollIntoViewIfNeeded();
     await page.waitForFunction(() => /136 bronrecords/.test(document.querySelector('#knilWeaponsCount')?.textContent || ''), null, { timeout: 20000 });
     const knilInitial = await page.evaluate(() => ({
       cards: document.querySelectorAll('#knilWeaponsResults .record-card').length,
