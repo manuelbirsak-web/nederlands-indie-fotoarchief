@@ -346,7 +346,7 @@ def main() -> None:
 
     if "assets/rijksmuseum.json" not in source or "function renderRijksmuseumRecords" not in source:
         fail("Rijksmuseum Linked Art-index wordt niet door de website geïntegreerd")
-    if "assets/knil-bewapening.json" not in source or "function renderKnilWeaponsRecords" not in source or "loadKnilWeaponsIndex();" not in source:
+    if "assets/knil-bewapening.json" not in source or "function renderKnilWeaponsRecords" not in source or "loadIndexWhenApproached('knilWeapons',loadKnilWeaponsIndex)" not in source:
         fail("KNIL-bewapeningsindex wordt niet in de website geïntegreerd")
     if 'id="knilWeapons"' not in source or 'id="knilWeaponsMore"' not in source:
         fail("KNIL-bewapeningssectie of paginering ontbreekt")
