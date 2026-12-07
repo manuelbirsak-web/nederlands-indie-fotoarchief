@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": "Nationaal Archief — linked open data fotocollectie",
   "sourceUrl": "https://www.nationaalarchief.nl/onderzoeken/linked-open-data/sparql-interface-fotocollectie",
-  "snapshotDate": "2026-11-30T15:26:00.042756+00:00",
-  "sourceSnapshot": "2026-11-30T15:26:00.042756+00:00",
+  "snapshotDate": "2026-12-07T15:18:01.607873+00:00",
+  "sourceSnapshot": "2026-12-07T15:18:01.607873+00:00",
   "selection": {
     "topic": "knil",
     "descriptionPattern": "wapen|geweer|karabijn|revolver|pistool|machinegeweer|mitrailleur|bajonet|munitie|kanon|artillerie|sabel|zwaard|tank|pantser|bren|lee.?enfield|stengun|sten gun|garand|springfield|mauser|vickers|thompson|lanchester|mortier|afweergeschut|brencarrier|bren-carrier",
