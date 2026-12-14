@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": "Rijksmuseum Data Services — Search API and Linked Art",
   "sourceUrl": "https://data.rijksmuseum.nl/docs/search",
-  "snapshotDate": "2026-12-07T15:18:24.286025+00:00",
-  "count": 229,
+  "snapshotDate": "2026-12-14T20:51:37.857811+00:00",
+  "count": 228,
   "candidateCount": 278,
   "searches": [
     {
@@ -63,25 +63,25 @@
     }
   ],
   "failedObjectLookups": 0,
-  "imageCount": 215,
+  "imageCount": 214,
   "metadataOnlyCount": 14,
   "imageRightsPolicy": "Only the image-level Public Domain Mark 1.0 or CC0 1.0 statements are displayed as thumbnails. Object-level metadata CC0 is not treated as an image licence.",
   "topicCounts": {
-    "architecture": 52,
+    "architecture": 51,
     "culture": 2,
     "decolonization": 1,
     "knil": 8,
-    "landscape": 23,
+    "landscape": 22,
     "military": 30,
     "society": 41,
-    "transport": 13
+    "transport": 12
   },
   "placeCounts": {
     "bandung": 44,
     "batavia": 25,
     "bogor": 17,
-    "java": 155,
-    "malang": 3,
+    "java": 154,
+    "malang": 2,
     "other-java": 36,
     "semarang": 10,
     "sumatra": 21,
@@ -735,6 +735,57 @@
       "recordType": "photograph"
     },
     {
+      "id": "200493646",
+      "objectNumber": "RP-F-2007-6-189",
+      "title": "Bezoek aan een olieveld in Purissima Hills in de Verenigde Staten",
+      "otherTitles": [
+        "Visit to an Oil Field in Purissima Hills, USA",
+        "Het reisgezelschap met Mr. Crocker op een olieveld met boortorens",
+        "The Oilfields in the Purisima Hills, Southern California"
+      ],
+      "description": "Het reisgezelschap met Mr. Crocker op een olieveld met boortorens. Onderdeel van het fotoalbum van Dolph Kessler met opnamen die hij maakte tijdens zijn verblijf in Engeland en op een wereldreis die hij als secretaris van Henri Deterding (directeur Koninklijke Olie) ondernam naar Nederlands-Indië, Japan, China en de Verenigde Staten, tussen 1906 en 1908.",
+      "date": "1908-05-02 - 1908-05-03",
+      "creator": "fotograaf: Geldolph Adriaan Kessler (Dolph), Californië",
+      "objectUrl": "https://id.rijksmuseum.nl/200493646",
+      "imageUrl": "https://iiif.micr.io/YsLZL/full/max/0/default.jpg",
+      "imageRightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "imageRightsEvidence": [
+        "https://creativecommons.org/publicdomain/mark/1.0/"
+      ],
+      "imageUnavailableReason": null,
+      "searchTerms": [
+        "Dutch East Indies"
+      ],
+      "topics": [],
+      "places": [],
+      "recordType": "photograph"
+    },
+    {
+      "id": "200493672",
+      "objectNumber": "RP-F-2007-6-193",
+      "title": "Bezoek aan een olieveld in Purissima Hills in de Verenigde Staten",
+      "otherTitles": [
+        "Visit to an Oil Field in Purissima Hills, USA",
+        "Stills"
+      ],
+      "description": "Het reisgezelschap bezoekt de olievelden in California. Het staat stil bij oliepijpleidingen en destillatoren op een raffinaderij, in het midden Deterding. Onderdeel van het fotoalbum van Dolph Kessler met opnamen die hij maakte tijdens zijn verblijf in Engeland en op een wereldreis die hij als secretaris van Henri Deterding (directeur Koninklijke Olie) ondernam naar Nederlands-Indië, Japan, China en de Verenigde Staten, tussen 1906 en 1908.",
+      "date": "1908-05-02 - 1908-05-03",
+      "creator": "fotograaf: Geldolph Adriaan Kessler (Dolph), Californië",
+      "objectUrl": "https://id.rijksmuseum.nl/200493672",
+      "imageUrl": "https://iiif.micr.io/AnLzv/full/max/0/default.jpg",
+      "imageRightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "imageRightsEvidence": [
+        "https://creativecommons.org/publicdomain/mark/1.0/"
+      ],
+      "imageUnavailableReason": null,
+      "searchTerms": [
+        "Dutch East Indies"
+      ],
+      "topics": [],
+      "places": [],
+      "recordType": "photograph"
+    },
+    {
       "id": "200493643",
       "objectNumber": "RP-F-2007-6-185",
       "title": "Bezoek aan een olieveld in Purissima Hills in de Verenigde Staten",
@@ -785,32 +836,6 @@
       "recordType": "photograph"
     },
     {
-      "id": "200493646",
-      "objectNumber": "RP-F-2007-6-189",
-      "title": "Bezoek aan een olieveld in Purissima Hills in de Verenigde Staten",
-      "otherTitles": [
-        "Visit to an Oil Field in Purissima Hills, USA",
-        "Het reisgezelschap met Mr. Crocker op een olieveld met boortorens",
-        "The Oilfields in the Purisima Hills, Southern California"
-      ],
-      "description": "Het reisgezelschap met Mr. Crocker op een olieveld met boortorens. Onderdeel van het fotoalbum van Dolph Kessler met opnamen die hij maakte tijdens zijn verblijf in Engeland en op een wereldreis die hij als secretaris van Henri Deterding (directeur Koninklijke Olie) ondernam naar Nederlands-Indië, Japan, China en de Verenigde Staten, tussen 1906 en 1908.",
-      "date": "1908-05-02 - 1908-05-03",
-      "creator": "fotograaf: Geldolph Adriaan Kessler (Dolph), Californië",
-      "objectUrl": "https://id.rijksmuseum.nl/200493646",
-      "imageUrl": "https://iiif.micr.io/YsLZL/full/max/0/default.jpg",
-      "imageRightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "imageRightsEvidence": [
-        "https://creativecommons.org/publicdomain/mark/1.0/"
-      ],
-      "imageUnavailableReason": null,
-      "searchTerms": [
-        "Dutch East Indies"
-      ],
-      "topics": [],
-      "places": [],
-      "recordType": "photograph"
-    },
-    {
       "id": "200493647",
       "objectNumber": "RP-F-2007-6-190",
       "title": "Bezoek aan een olieveld in Purissima Hills in de Verenigde Staten",
@@ -823,31 +848,6 @@
       "creator": "fotograaf: Geldolph Adriaan Kessler (Dolph), Californië",
       "objectUrl": "https://id.rijksmuseum.nl/200493647",
       "imageUrl": "https://iiif.micr.io/OxfTt/full/max/0/default.jpg",
-      "imageRightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "imageRightsEvidence": [
-        "https://creativecommons.org/publicdomain/mark/1.0/"
-      ],
-      "imageUnavailableReason": null,
-      "searchTerms": [
-        "Dutch East Indies"
-      ],
-      "topics": [],
-      "places": [],
-      "recordType": "photograph"
-    },
-    {
-      "id": "200493674",
-      "objectNumber": "RP-F-2007-6-194",
-      "title": "Bezoek aan een olieveld in Purissima Hills in de Verenigde Staten",
-      "otherTitles": [
-        "Visit to an Oil Field in Purissima Hills, USA",
-        "On the refinery"
-      ],
-      "description": "Op de raffinaderij. Onderdeel van het fotoalbum van Dolph Kessler met opnamen die hij maakte tijdens zijn verblijf in Engeland en op een wereldreis die hij als secretaris van Henri Deterding (directeur Koninklijke Olie) ondernam naar Nederlands-Indië, Japan, China en de Verenigde Staten, tussen 1906 en 1908.",
-      "date": "1908-05-02 - 1908-05-03",
-      "creator": "fotograaf: Geldolph Adriaan Kessler (Dolph), Californië",
-      "objectUrl": "https://id.rijksmuseum.nl/200493674",
-      "imageUrl": "https://iiif.micr.io/rIuHO/full/max/0/default.jpg",
       "imageRightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
       "imageRightsEvidence": [
         "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -886,18 +886,18 @@
       "recordType": "photograph"
     },
     {
-      "id": "200493672",
-      "objectNumber": "RP-F-2007-6-193",
+      "id": "200493674",
+      "objectNumber": "RP-F-2007-6-194",
       "title": "Bezoek aan een olieveld in Purissima Hills in de Verenigde Staten",
       "otherTitles": [
         "Visit to an Oil Field in Purissima Hills, USA",
-        "Stills"
+        "On the refinery"
       ],
-      "description": "Het reisgezelschap bezoekt de olievelden in California. Het staat stil bij oliepijpleidingen en destillatoren op een raffinaderij, in het midden Deterding. Onderdeel van het fotoalbum van Dolph Kessler met opnamen die hij maakte tijdens zijn verblijf in Engeland en op een wereldreis die hij als secretaris van Henri Deterding (directeur Koninklijke Olie) ondernam naar Nederlands-Indië, Japan, China en de Verenigde Staten, tussen 1906 en 1908.",
+      "description": "Op de raffinaderij. Onderdeel van het fotoalbum van Dolph Kessler met opnamen die hij maakte tijdens zijn verblijf in Engeland en op een wereldreis die hij als secretaris van Henri Deterding (directeur Koninklijke Olie) ondernam naar Nederlands-Indië, Japan, China en de Verenigde Staten, tussen 1906 en 1908.",
       "date": "1908-05-02 - 1908-05-03",
       "creator": "fotograaf: Geldolph Adriaan Kessler (Dolph), Californië",
-      "objectUrl": "https://id.rijksmuseum.nl/200493672",
-      "imageUrl": "https://iiif.micr.io/AnLzv/full/max/0/default.jpg",
+      "objectUrl": "https://id.rijksmuseum.nl/200493674",
+      "imageUrl": "https://iiif.micr.io/rIuHO/full/max/0/default.jpg",
       "imageRightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
       "imageRightsEvidence": [
         "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -1549,15 +1549,15 @@
       "recordType": "photograph"
     },
     {
-      "id": "200518083",
-      "objectNumber": "NG-1989-1-20-1",
+      "id": "200518084",
+      "objectNumber": "NG-1989-1-20-2",
       "title": "Draaibanken van de Technische School te Bandoeng",
       "otherTitles": [],
       "description": "Draaibanken in de werkplaats van de Technische School te Bandoeng. Foto ingeplakt in het fotoalbum aangeboden aan J.H.A. van der Hoeven bij het beëindigen op 31 juli 1933 van zijn diensttijd bij het Nijverheidsonderwijs in Nederlandsch-Indië.",
       "date": "1933",
       "creator": "fotograaf: anoniem, Bandung",
-      "objectUrl": "https://id.rijksmuseum.nl/200518083",
-      "imageUrl": "https://iiif.micr.io/dBEDX/full/max/0/default.jpg",
+      "objectUrl": "https://id.rijksmuseum.nl/200518084",
+      "imageUrl": "https://iiif.micr.io/vxLVE/full/max/0/default.jpg",
       "imageRightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
       "imageRightsEvidence": [
         "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -1576,15 +1576,15 @@
       "recordType": "photograph"
     },
     {
-      "id": "200518084",
-      "objectNumber": "NG-1989-1-20-2",
+      "id": "200518083",
+      "objectNumber": "NG-1989-1-20-1",
       "title": "Draaibanken van de Technische School te Bandoeng",
       "otherTitles": [],
       "description": "Draaibanken in de werkplaats van de Technische School te Bandoeng. Foto ingeplakt in het fotoalbum aangeboden aan J.H.A. van der Hoeven bij het beëindigen op 31 juli 1933 van zijn diensttijd bij het Nijverheidsonderwijs in Nederlandsch-Indië.",
       "date": "1933",
       "creator": "fotograaf: anoniem, Bandung",
-      "objectUrl": "https://id.rijksmuseum.nl/200518084",
-      "imageUrl": "https://iiif.micr.io/vxLVE/full/max/0/default.jpg",
+      "objectUrl": "https://id.rijksmuseum.nl/200518083",
+      "imageUrl": "https://iiif.micr.io/dBEDX/full/max/0/default.jpg",
       "imageRightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
       "imageRightsEvidence": [
         "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -5034,37 +5034,6 @@
       "recordType": "photograph"
     },
     {
-      "id": "200322602",
-      "objectNumber": "RP-F-F01114",
-      "title": "Fotoalbum met opnames van de bouw van een brug over de Kali Brantas ten zuiden van Malang op Java",
-      "otherTitles": [
-        "Sempal Wadak"
-      ],
-      "description": "Fotoalbum in bruingroene linnen band met op het voorplat in gouddruk 'Sempal Wadak'. De schutbladen hebben een geometrisch motief in wit en groen. Het album bevat 30 kartonnen bladen met 23 foto's. Het zijn opnames van de bouw van een brug over de Kali Brantas, een rivier ten zuiden van Malang op Oost-Java. Alle bouwfases zijn in beeld gebracht: van het bouwrijp maken van het emplacement, de aanleg van landhoofden, de plaatsing van de brugpijlers tot en met de voltooiing van de overspanning. Tegenover elke afdruk is een vel papier geplakt met daarop een met pen geschreven - vaak uitgebreid en technisch - bijschrift. De fotograaf en de samensteller zijn onbekend; in de bijschriften worden genoemd 'de Heer van Leeuwen' en 'J.'",
-      "date": "c. 1890 - c. 1920",
-      "creator": "fotograaf: anoniem, Nederlands-Indië",
-      "objectUrl": "https://id.rijksmuseum.nl/200322602",
-      "imageUrl": "https://iiif.micr.io/GKuTD/full/max/0/default.jpg",
-      "imageRightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "imageRightsEvidence": [
-        "https://creativecommons.org/publicdomain/mark/1.0/"
-      ],
-      "imageUnavailableReason": null,
-      "searchTerms": [
-        "Java"
-      ],
-      "topics": [
-        "architecture",
-        "landscape",
-        "transport"
-      ],
-      "places": [
-        "java",
-        "malang"
-      ],
-      "recordType": "photograph"
-    },
-    {
       "id": "200478634",
       "objectNumber": "RP-F-00-5346-66",
       "title": "Aloen-aloen in Bandung",
@@ -5258,17 +5227,17 @@
       "recordType": "photograph"
     },
     {
-      "id": "200478616",
-      "objectNumber": "RP-F-00-5346-49",
+      "id": "200478617",
+      "objectNumber": "RP-F-00-5346-50",
       "title": "Landschap met de rivier Tjidane en de berg Salak in Buitenzorg",
       "otherTitles": [
-        "46. Buitenzorg: Salak met riviertje Tjidane"
+        "47. Buitenzorg: Salak met riviertje Tjidane"
       ],
-      "description": "Landschap met de rivier Tjidane en de berg Salak, Buitenzorg (Bogor), Nederlands-Indië.",
+      "description": "Landschap met de rivier Tjidane en de berg Salak, Buitenzorg (Bogor), Nederlands-Indië",
       "date": "c. 1895 - c. 1915",
       "creator": "fotograaf: anoniem, Buitenzorg (West-Java)",
-      "objectUrl": "https://id.rijksmuseum.nl/200478616",
-      "imageUrl": "https://iiif.micr.io/Hmhar/full/max/0/default.jpg",
+      "objectUrl": "https://id.rijksmuseum.nl/200478617",
+      "imageUrl": "https://iiif.micr.io/oUDzL/full/max/0/default.jpg",
       "imageRightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
       "imageRightsEvidence": [
         "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -5287,17 +5256,17 @@
       "recordType": "photograph"
     },
     {
-      "id": "200478617",
-      "objectNumber": "RP-F-00-5346-50",
+      "id": "200478616",
+      "objectNumber": "RP-F-00-5346-49",
       "title": "Landschap met de rivier Tjidane en de berg Salak in Buitenzorg",
       "otherTitles": [
-        "47. Buitenzorg: Salak met riviertje Tjidane"
+        "46. Buitenzorg: Salak met riviertje Tjidane"
       ],
-      "description": "Landschap met de rivier Tjidane en de berg Salak, Buitenzorg (Bogor), Nederlands-Indië",
+      "description": "Landschap met de rivier Tjidane en de berg Salak, Buitenzorg (Bogor), Nederlands-Indië.",
       "date": "c. 1895 - c. 1915",
       "creator": "fotograaf: anoniem, Buitenzorg (West-Java)",
-      "objectUrl": "https://id.rijksmuseum.nl/200478617",
-      "imageUrl": "https://iiif.micr.io/oUDzL/full/max/0/default.jpg",
+      "objectUrl": "https://id.rijksmuseum.nl/200478616",
+      "imageUrl": "https://iiif.micr.io/Hmhar/full/max/0/default.jpg",
       "imageRightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
       "imageRightsEvidence": [
         "https://creativecommons.org/publicdomain/mark/1.0/"
