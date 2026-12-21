@@ -3,7 +3,7 @@
   "source": "Nationaal Archief — linked open data fotocollectie",
   "sourceUrl": "https://www.nationaalarchief.nl/onderzoeken/linked-open-data/sparql-interface-fotocollectie",
   "endpoint": "https://api.triplydb.com/datasets/nationaal-archief/beeldbank/services/beeldbank/sparql",
-  "snapshotDate": "2026-12-14T20:51:15.905020+00:00",
+  "snapshotDate": "2026-12-21T11:48:21.880976+00:00",
   "count": 4000,
   "pageSize": 500,
   "maxPages": 8,
